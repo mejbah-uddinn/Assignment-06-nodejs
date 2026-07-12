@@ -19,5 +19,17 @@ const server = http.createServer((req , res) => {
         fs.readFile("./contact.html" , (err , data)=>{
             res.end(data);
         });
-        
+        else {
+        res.statusCode = 404;
+        res.end(`
+            <h1>404 ERROR</h1>
+            <h3>Go to homepage </h3>
+            <a href ="/home">Home</a>
+            `)
+    }
+});
+
+server.listen(5000, ()=> {
+    console.log("Server is running");
+    
 });
